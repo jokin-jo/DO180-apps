@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-web-app
+spec:
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # Never drop below 4 running pods
+      maxSurge: 1         # Create 1 new pod at a time (up to 5 total)
+  template:
+    spec:
+      containers:
+        - name: web-app
+          image: my-registry/web-app:v2
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5

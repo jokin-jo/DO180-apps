@@ -1,0 +1,28 @@
+metadata:
+  name: web-app
+spec:
+  containers:
+  - name: app
+    image: my-web-app:1.0
+    ports:
+    - containerPort: 8080
+    # Gives the app up to 5 minutes (30 * 10s) to boot
+    startupProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      failureThreshold: 30
+      periodSeconds: 10
+    # Stops traffic if /readyz fails
+    readinessProbe:
+      httpGet:
+        path: /readyz
+        port: 8080
+      periodSeconds: 5
+    # Restarts container if /healthz fails 3 times
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      periodSeconds: 10
+      failureThreshold: 3

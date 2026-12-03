@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  # Simple key-value pair
+  APP_ENV: "production"
+  LOG_LEVEL: "info"
+
+  # Multi-line configuration file
+  settings.json: |
+    {
+      "theme": "dark",
+      "maxRetries": 3
+    }

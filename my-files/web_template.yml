@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-web
+  labels:
+    app: my-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-web
+  template:
+    metadata:
+      labels:
+        app: my-web
+    spec:
+      containers:
+        - name: web-container
+          image: registry.lab.example.com:8443/redhattraining/docker-nginx
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-web
+  labels:
+    app: my-web
+spec:
+  selector:
+    app: my-web
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 8080

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  labels:
+    app: my-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: my-app-container
+          image: my_image
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "250m"      # Minimum 0.25 CPU core required from node
+              memory: "256Mi"  # Minimum 256 MiB RAM required from node
+            limits:
+              cpu: "500m"      # Maximum 0.5 CPU core allowed (throttled if exceeded)
+              memory: "512Mi"  # Maximum 512 MiB RAM allowed (OOMKilled if exceeded)

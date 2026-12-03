@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-webpage 
+  labels:
+    app: my-webpage
+spec:
+  containers:
+    - name: web-container
+      image: registry.lab.example.com:8443/redhattraining/hello-world-nginx
+      ports:
+        - containerPort: 8080
+          protocol: TCP
+      env:
+        - name: APP_ENV
+          value: "production"
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "250m"
+          memory: "256Mi"
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
